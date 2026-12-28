@@ -35,7 +35,7 @@ const github = 'https://github.com/Raj8658'
 <div class="road"><section class="wrap hero">
 <div class="intro">
 <small><i></i> Automotive software</small>
-<h1>Arbaj<br/> Shaikh<b>.</b></h1>
+<h1>Arbaj<br/> Shaikh</h1>
 <h2>Embedded Software Engineer</h2>
 <p>I validate automotive control units, test secure software updates and automate system tests at <strong>Schaeffler</strong>.</p>
 <div class="actions"><a class="pill" href="/Arbaj_Resume.pdf" download>Download résumé <svg><use href="#save"/></svg></a><a href="#experience">Experience <svg class="down"><use href="#arrow"/></svg></a></div>
@@ -64,7 +64,23 @@ const github = 'https://github.com/Raj8658'
 </section>
 <section id="skills" class="wrap split"><div><small><i></i> Skills</small><h2>Engineering<br/> toolkit<b>.</b></h2></div><div>{skills.map(([title,list],i)=><details open={i===0}><summary>{title}</summary><p>{list}</p></details>)}</div></section>
 </main>
-<footer id="contact"><div class="wrap"><small><i></i> Contact</small><h2>Get in touch<b>.</b></h2><a class="email" href={'mailto:'+mail}>{mail} <svg class="up"><use href="#arrow"/></svg></a>
+<footer id="contact"><div class="wrap">
+<div class="contact-grid">
+<div class="contact-info"><small><i></i> Contact</small><h2>Get in touch<b>.</b></h2><a class="email" href={'mailto:'+mail}>{mail} <svg class="up"><use href="#arrow"/></svg></a><p class="contact-note">Open to discussing automotive embedded validation, cybersecurity testing, and HIL automation.</p></div>
+<form class="message-form" action={`https://formsubmit.co/${mail}`} method="POST">
+<h3>Send a message</h3>
+<input type="hidden" name="_subject" value="New message from Arbaj Shaikh's portfolio"/>
+<input type="hidden" name="_template" value="table"/>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden/>
+<div class="field-row">
+<label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required/></label>
+<label>Email<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required/></label>
+</div>
+<label>Subject<input type="text" name="subject" placeholder="What’s this about?" required/></label>
+<label>Message<textarea name="message" rows="4" placeholder="Write your message here..." required></textarea></label>
+<button class="pill submit" type="submit">Send message <svg class="up"><use href="#arrow"/></svg></button>
+</form>
+</div>
 <div class="base"><a href="/Arbaj_Resume.pdf" download>Résumé <svg><use href="#save"/></svg></a><div><a href={linked}>LinkedIn</a><a href={github}>GitHub</a></div><a href="#home">Back to top ↑</a></div></div></footer>
 <script src="../scripts/motion.ts"></script>
 </body></html>

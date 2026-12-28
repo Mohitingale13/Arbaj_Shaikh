@@ -13,7 +13,9 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'))
 document.addEventListener('click',e=>{if(!menu.contains(e.target as Node))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);menu.focus()}})
 const links=all('nav a')
+const header=one('header')
 function update(){
+ header.classList.toggle('compact',window.scrollY>0)
  const current=links.filter(a=>one(a.getAttribute('href')!).getBoundingClientRect().top<=120).pop()
  links.forEach(a=>a.classList.toggle('active',a===current))
 }
