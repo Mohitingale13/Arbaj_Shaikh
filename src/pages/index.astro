@@ -1,0 +1,70 @@
+---
+import '@fontsource/barlow-condensed/700.css'
+import '@fontsource-variable/source-sans-3/index.css'
+import Wheel from '../components/Wheel.astro'
+import '@fontsource/ibm-plex-mono/500.css'
+import '../styles/style.css'
+import {Image} from 'astro:assets'
+import car from '../images/car.png'
+import {jobs, skills, areas} from '../content/data'
+const mail = 'arbajshaikh8658@gmail.com'
+const linked = 'https://www.linkedin.com/in/arbaj-shaikh-919791220/'
+const github = 'https://github.com/Raj8658'
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Arbaj Shaikh — Embedded Software Engineer</title>
+<meta name="description" content="Automotive embedded software engineer at Schaeffler in Pune. Explore Arbaj Shaikh’s work in ECU validation, cybersecurity and test automation."/>
+<link rel="icon" href="/mark.svg"/>
+</head>
+<body id="home">
+<svg style="position:absolute" width="0" height="0" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5l7 7-7 7"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a href="#home" aria-label="Arbaj Shaikh home"><img width="76" height="38" src="/mark.svg" alt=""/></a>
+<nav id="navigation">{['Home','Expertise','Experience','Skills'].map((item,i)=><a class:list={{active:i===0}} href={'#'+item.toLowerCase()}>{item}</a>)}</nav>
+<a class="pill" href="#contact">Get in touch <svg class="up"><use href="#arrow"/></svg></a>
+<button id="menu" aria-controls="navigation" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main>
+<div class="road"><section class="wrap hero">
+<div class="intro">
+<small><i></i> Automotive software</small>
+<h1>Arbaj<br/> Shaikh<b>.</b></h1>
+<h2>Embedded Software Engineer</h2>
+<p>I validate automotive control units, test secure software updates and automate system tests at <strong>Schaeffler</strong>.</p>
+<div class="actions"><a class="pill" href="/Arbaj_Resume.pdf" download>Download résumé <svg><use href="#save"/></svg></a><a href="#experience">Experience <svg class="down"><use href="#arrow"/></svg></a></div>
+</div>
+<div class="vehicle">
+<div class="stage">
+<Image src={car} widths={[540,820,1200,1536]} sizes="(max-width: 800px) 95vw, 57vw" format="webp" quality={87} loading="eager" fetchpriority="high" alt="Silver GT car with a wireframe rear"/>
+<canvas class="fragments" width="820" height="390" aria-hidden="true"></canvas><Wheel/><Wheel rear/>
+
+</div>
+<div class="readout" aria-live="polite">{areas.map(([name],i)=><a href={'#area'+i} hidden={i!==0}>{name} <svg class="up"><use href="#arrow"/></svg></a>)}</div><div class="controls">
+<button aria-label="Previous specialty"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+<small id="count">01</small><span class="track"><span></span></span><small>03</small>
+<button aria-label="Next specialty"><svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+<div class="employer" aria-hidden="true"><small>Embedded software engineer</small><strong>Schaeffler</strong><span>Pune, India</span></div><div class="base"><small><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>Pune, India</small><a href="#expertise"><svg class="down"><use href="#arrow"/></svg>Scroll to explore</a><div><a href={linked}>LinkedIn <svg class="up"><use href="#arrow"/></svg></a><a href={github}>GitHub <svg class="up"><use href="#arrow"/></svg></a></div></div>
+</section>
+</div><section id="expertise"><div class="wrap split">
+<div><small><i></i> Expertise</small><h2>Inside the<br/> vehicle<b>.</b></h2>
+<svg class="signal" viewBox="0 0 340 90" aria-hidden="true">{[0,1].map(n=><path transform={n?'translate(0 90) scale(1 -1)':''} d="M0 41h34l4-30h14l4 30h26l4-30h46l4 30h15l4-30h14l4 30h52l4-30h23l4 30h16l4-30h14l4 30h46"/>)}</svg></div>
+<div>{areas.map(([name,desc],i)=><article id={'area'+i}><small>0{i+1}</small><div><h3>{name}</h3><p>{desc}</p></div></article>)}</div>
+</div></section>
+<section id="experience" class="wrap"><small><i></i> Professional journey</small><h2>Experience<b>.</b></h2>
+{jobs.map(([date,title,lines],i)=><div class="job" style={'--i:'+i}><div class="company"><strong>Schaeffler</strong><small>{date}</small><span>Pune, India</span></div><div><h3>{title}</h3><ul>{lines.map(line=><li>{line}</li>)}</ul></div></div>)}
+</section>
+<section id="skills" class="wrap split"><div><small><i></i> Skills</small><h2>Engineering<br/> toolkit<b>.</b></h2></div><div>{skills.map(([title,list],i)=><details open={i===0}><summary>{title}</summary><p>{list}</p></details>)}</div></section>
+</main>
+<footer id="contact"><div class="wrap"><small><i></i> Contact</small><h2>Get in touch<b>.</b></h2><a class="email" href={'mailto:'+mail}>{mail} <svg class="up"><use href="#arrow"/></svg></a>
+<div class="base"><a href="/Arbaj_Resume.pdf" download>Résumé <svg><use href="#save"/></svg></a><div><a href={linked}>LinkedIn</a><a href={github}>GitHub</a></div><a href="#home">Back to top ↑</a></div></div></footer>
+<script src="../scripts/motion.ts"></script>
+</body></html>

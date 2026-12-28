@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "@fontsource-variable/source-sans-3": "^6.0.1",
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "astro": "^5.18.2",
+    "gsap": "^3.15.1"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/run.mjs build",
+    "dev": "node scripts/run.mjs dev",
+    "preview": "node scripts/run.mjs preview",
+    "test": "npm run build && node tests/portfolio.mjs"
+  },
+  "name": "arbaj-portfolio",
+  "private": true,
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

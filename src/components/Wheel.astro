@@ -1,0 +1,22 @@
+---
+const {rear} = Astro.props
+---
+<svg class:list={['wheel',{rear}]} preserveAspectRatio="none" viewBox="-70 -70 140 140" aria-hidden="true">
+ <circle r="69" fill="#12161c" />
+ <circle r="54" fill="#27272a" stroke="#25272c" stroke-width="2"/>
+ <circle r="40" fill="#313237"/>
+ <path transform={rear?'rotate(180)':''} d="M37 -34Q62 -25 54 23L43 33 32 24 36 0 31 -26Z" fill="#e96908" stroke="#6c3404" stroke-width="3"/>
+ <g class="rim">
+ {Array.from({length:26},(_,i)=><circle cy="46" r="1.9" transform={'rotate('+i*360/26+')'} fill="#18191d"/>)}
+ <circle r="64" stroke="#37393a" stroke-width="5"/>
+ <circle r="67" stroke="#747679"/>
+ {Array.from({length:10},(_,i)=><g transform={'rotate('+i*36+')'}>
+ <path d="M-10 12L-4 31 -4 63H4L4 31 10 12Z" fill="#12161c" stroke="#060809" stroke-width="2"/>
+ <path d="M-9 11L-3 30 -3 63H1L0 30 9 11Z" fill="#303135"/>
+ <path d="M-9 11L-3 30 -3 63" stroke="#88898a" stroke-width="1.6"/>
+ </g>)}
+ <circle r="15" fill="#202329" stroke="#75797f" stroke-width="2"/>
+ {Array.from({length:5},(_,i)=><circle cy="12" r="2" transform={'rotate('+i*72+')'} fill="#ddd"/>)}
+ </g>
+</svg>
+
