@@ -1254,3 +1254,8 @@ footer a:hover,
         backdrop-filter: none
     }
 }
+
+.message-form .submit:disabled { opacity: .7; cursor: wait }
+.form-feedback p { color: #d7e7ec; font-size: 15px; overflow-wrap: anywhere }
+.form-feedback:has(p:empty):has(.draft[hidden]) { display: none }
+.form-feedback .draft { color: white; text-decoration: underline; padding-block: 10px; font: inherit }

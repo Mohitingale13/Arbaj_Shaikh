@@ -25,3 +25,9 @@ npm run dev
 - Update roles and skills in `src/content/data.ts`.
 - Replace `public/Arbaj_Resume.pdf` to update the downloadable résumé.
 - Find the original profile in `docs/Arbaj-Shaikh.md`.
+
+## Contact delivery
+
+The contact form uses [FormSubmit AJAX](https://formsubmit.co/ajax-documentation). Set the recipient with the `mail` constant in `src/pages/index.astro`.
+
+For first use, submit the deployed form and have the recipient confirm the activation email. Check spam if it does not arrive. The form reports the result inline and offers an optional email draft if the service does not confirm submission within eight seconds.

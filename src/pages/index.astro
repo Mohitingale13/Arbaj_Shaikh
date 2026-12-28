@@ -6,7 +6,8 @@ import '@fontsource/ibm-plex-mono/500.css'
 import '../styles/style.css'
 import {Image} from 'astro:assets'
 import car from '../images/car.png'
-import {jobs, skills, areas} from '../content/data'
+import Toolkit from '../components/Toolkit.astro'
+import {jobs, areas} from '../content/data'
 const mail = 'arbajshaikh8658@gmail.com'
 const linked = 'https://www.linkedin.com/in/arbaj-shaikh-919791220/'
 const github = 'https://github.com/Raj8658'
@@ -62,24 +63,28 @@ const github = 'https://github.com/Raj8658'
 <section id="experience" class="wrap"><small><i></i> Professional journey</small><h2>Experience<b>.</b></h2>
 {jobs.map(([date,title,lines],i)=><div class="job" style={'--i:'+i}><div class="company"><strong>Schaeffler</strong><small>{date}</small><span>Pune, India</span></div><div><h3>{title}</h3><ul>{lines.map(line=><li>{line}</li>)}</ul></div></div>)}
 </section>
-<section id="skills" class="wrap split"><div><small><i></i> Skills</small><h2>Engineering<br/> toolkit<b>.</b></h2></div><div>{skills.map(([title,list],i)=><details open={i===0}><summary>{title}</summary><p>{list}</p></details>)}</div></section>
+<Toolkit/>
 </main>
 <footer id="contact"><div class="wrap">
 <div class="contact-grid">
 <div class="contact-info"><small><i></i> Contact</small><h2>Get in touch<b>.</b></h2><a class="email" href={'mailto:'+mail}>{mail} <svg class="up"><use href="#arrow"/></svg></a><p class="contact-note">Open to discussing automotive embedded validation, cybersecurity testing, and HIL automation.</p></div>
-<form class="message-form" action={`https://formsubmit.co/${mail}`} method="POST">
+<form class="message-form" data-recipient={mail} method="post">
 <h3>Send a message</h3>
-<input type="hidden" name="_subject" value="New message from Arbaj Shaikh's portfolio"/>
-<input type="hidden" name="_template" value="table"/>
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" hidden/>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden/>
 <div class="field-row">
-<label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required/></label>
+<label>Name<input type="text" name="name" maxlength="100" placeholder="Your name" autocomplete="name" required/></label>
 <label>Email<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required/></label>
 </div>
-<label>Subject<input type="text" name="subject" placeholder="What’s this about?" required/></label>
-<label>Message<textarea name="message" rows="4" placeholder="Write your message here..." required></textarea></label>
-<button class="pill submit" type="submit">Send message <svg class="up"><use href="#arrow"/></svg></button>
+<label>Subject<input type="text" name="subject" maxlength="140" placeholder="What’s this about?" required/></label>
+<label>Message<textarea name="message" maxlength="3000" rows="4" placeholder="Write your message here..." required></textarea></label>
+<button class="pill submit" type="submit" disabled><span>Send message</span> <svg class="up"><use href="#arrow"/></svg></button>
+<div class="form-feedback">
+<p role="status" aria-live="polite"></p>
+<button type="button" class="draft" hidden>Open email draft</button>
+<noscript><a href={'mailto:'+mail}>Email Arbaj directly</a></noscript>
+</div>
 </form>
+<script src="../scripts/contact.ts"></script>
 </div>
 <div class="base"><a href="/Arbaj_Resume.pdf" download>Résumé <svg><use href="#save"/></svg></a><div><a href={linked}>LinkedIn</a><a href={github}>GitHub</a></div><a href="#home">Back to top ↑</a></div></div></footer>
 <script src="../scripts/motion.ts"></script>

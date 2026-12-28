@@ -1,0 +1,37 @@
+---
+import {skills} from '../content/data'
+import '../styles/toolkit.css'
+const groups = [3,0,2,1,4].map(i=>skills[i])
+const parts = ['Microcontroller','Bus transceivers','Measurement circuit','Test interface','Shielding']
+---
+<section id="skills" aria-labelledby="tool-title">
+  <div class="assembly">
+    <div class="bench wrap">
+      <div class="bench-title">
+        <small><i></i> Skills</small>
+        <h2 id="tool-title">Engineering toolkit<b>.</b></h2>
+      </div>
+      <div class="hardware">
+        <img src="/ecu.webp" alt="Illustration of an automotive control unit circuit board" width="1200" height="1000" loading="lazy"/>
+        <div class="nodes">
+          {groups.map(([name],i)=><button type="button" data-part={i} aria-label={name} aria-pressed={i===0}>0{i+1}</button>)}
+        </div>
+        <div class="caption"><span id="part-name">{parts[0]}</span><span class="rail"><span></span></span></div>
+      </div>
+      <div class="modules">
+        {groups.map(([name,tools],i)=><div class="module" data-label={parts[i]}>
+          <button type="button" data-part={i} aria-expanded={i===0} aria-controls={'tools-'+i}><span>0{i+1}</span>{name}</button>
+          <p data-title={name} id={'tools-'+i}>{tools}</p>
+        </div>)}
+      </div>
+    </div>
+  </div>
+  <div class="qualifications wrap">
+    {skills.slice(5).map(([title,body])=><details><summary>{title}</summary><p>{body}</p></details>)}
+  </div>
+  <svg class="outgoing" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M0 10H600L650 60H750V70"/>
+    <path pathLength="1" d="M0 10H600L650 60H750V70"/>
+  </svg>
+</section>
+<script src="../scripts/toolkit.ts"></script>
